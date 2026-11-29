@@ -14,11 +14,24 @@ Future<void> main() async {
   }
   await Quran.initialize();
   await AppSettings.load();
-  await NotificationService.initialize();
-  // Ask for notification permission on first launch so default daily reminders can arrive.
-  await NotificationService.requestPermission();
-  await NotificationService.refreshEnabledReminders();
   runApp(const QuranApp());
+
+  // Let the first screen render before setting up notification services.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    _initializeBackgroundServices();
+  });
+}
+
+Future<void> _initializeBackgroundServices() async {
+  try {
+    await NotificationService.initialize();
+    // Ask for notification permission after the first screen is visible.
+    await NotificationService.requestPermission();
+    await NotificationService.refreshEnabledReminders();
+  } catch (error, stackTrace) {
+    debugPrint('Background notification setup failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
+  }
 }
 
 class QuranApp extends StatelessWidget {
