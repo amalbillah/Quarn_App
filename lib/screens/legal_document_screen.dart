@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/app_settings.dart';
 
@@ -37,6 +38,17 @@ class LegalDocumentScreen extends StatelessWidget {
                 style: TextStyle(color: textColor, height: 1.55, fontSize: 14)),
             const SizedBox(height: 18),
           ],
+          if (title.toLowerCase().contains('privacy'))
+            TextButton.icon(
+              onPressed: () async {
+                final uri = Uri.parse(
+                  'https://108shaik108-bit.github.io/Quarn_App/privacy-policy.html',
+                );
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              },
+              icon: const Icon(Icons.open_in_new),
+              label: const Text('View Online Privacy Policy'),
+            ),
           SelectableText('Contact: 108shaik@gmail.com',
               style: TextStyle(color: accent, fontWeight: FontWeight.w600)),
         ],
