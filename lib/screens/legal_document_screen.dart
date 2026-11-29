@@ -42,7 +42,7 @@ class LegalDocumentScreen extends StatelessWidget {
             TextButton.icon(
               onPressed: () async {
                 final uri = Uri.parse(
-                  'https://108shaik108-bit.github.io/Quarn_App/privacy-policy.html',
+                  'https://amalbillah.github.io/Quarn_App/privacy-policy.html',
                 );
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               },
